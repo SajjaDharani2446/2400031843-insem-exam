@@ -1,0 +1,38 @@
+// pages/klu.js
+
+export async function getStaticProps() {
+  // Static data (You can replace with real details)
+  const university = {
+    name: "KL University",
+    location: "Vaddeswaram, Andhra Pradesh",
+    departments: [
+      { name: "Computer Science & Engineering", hod: "Dr. Ramesh", contact: "cse@kluniversity.in" },
+      { name: "Electronics & Communication Engineering", hod: "Dr. Swetha", contact: "ece@kluniversity.in" },
+      { name: "Mechanical Engineering", hod: "Dr. Arun", contact: "mech@kluniversity.in" }
+    ]
+  };
+
+  return {
+    props: { university },  // sent to UI
+  };
+}
+
+export default function KLUPage({ university }) {
+  return (
+    <div style={{ padding: "20px", fontFamily: "Arial" }}>
+      <h1>{university.name}</h1>
+      <p><b>Location:</b> {university.location}</p>
+
+      <h2>Departments</h2>
+      <ul>
+        {university.departments.map((dept, index) => (
+          <li key={index} style={{ marginBottom: "15px" }}>
+            <b>{dept.name}</b><br />
+            HOD: {dept.hod}<br />
+            Contact: {dept.contact}
+          </li>
+        ))}
+      </ul>
+    </div>
+  );
+}
